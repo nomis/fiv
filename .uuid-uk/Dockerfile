@@ -1,18 +1,18 @@
-## Debian Unstable
-FROM debian:sid
+## Debian 13
+FROM debian:trixie
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN rm /etc/apt/apt.conf.d/docker-clean
 RUN echo 'APT::Keep-Downloaded-Packages "true";' >/etc/apt/apt.conf.d/keep-downloaded-packages
 
 RUN \
-	--mount=type=cache,sharing=locked,target=/var/cache/apt,id=debian-sid-var-cache-apt \
-	--mount=type=cache,sharing=locked,target=/var/lib/apt,id=debian-sid-var-lib-apt \
+	--mount=type=cache,sharing=locked,target=/var/cache/apt,id=debian-trixie-var-cache-apt \
+	--mount=type=cache,sharing=locked,target=/var/lib/apt,id=debian-trixie-var-lib-apt \
 	apt-get update && apt-get install -y \
 		build-essential rustc cargo rust-clippy git \
 		cmake nasm \
 		libexiv2-dev \
-		libgexiv2-0.14-dev \
+		libgexiv2-dev \
 		libgtk-3-dev \
 		libheif-dev \
 		libturbojpeg0-dev
